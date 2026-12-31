@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090D">
+  <meta name="description" content="For Savi — an interactive New Year cinematic experience crafted with quiet honesty.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e14'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23cbb287' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f0eadf'/%3E%3C/svg%3E">
+  <title>For Savi — A New Year Experience</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CsLgv3G9.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-Diyhfezk.js">
+  <link rel="modulepreload" crossorigin href="./assets/gsap-DdEiTQuA.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DfNNO01C.css">
+</head>
+<body class="scene-intro">
+  <!-- Ambient atmospheric backdrop (evolves per chapter) -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__base"></div>
+    <div class="atmosphere__glow atmosphere__glow--primary"></div>
+    <div class="atmosphere__glow atmosphere__glow--secondary"></div>
+    <div class="atmosphere__vignette"></div>
+    <div class="atmosphere__grain"></div>
+    <div class="atmosphere__sweep" id="light-sweep"></div>
+  </div>
+
+  <!-- Liquid Chrome 3D Canvas Stage -->
+  <div class="chrome-stage" id="chrome-stage" aria-hidden="true">
+    <canvas id="chrome-canvas"></canvas>
+    <div class="chrome-fallback" id="chrome-fallback" hidden>
+      <div class="chrome-fallback__orb"></div>
+      <div class="chrome-fallback__ring"></div>
+    </div>
+  </div>
+
+  <!-- Liquid Chrome Transition Mask Layer -->
+  <div class="transition-veil" id="transition-veil" aria-hidden="true">
+    <div class="transition-veil__sheet"></div>
+    <div class="transition-veil__edge"></div>
+  </div>
+
+  <!-- Persistent subtle brand header (fades appropriately per chapter) -->
+  <header class="film-header" id="film-header">
+    <div class="film-header__meta">
+      <span class="film-header__title">For Savi</span>
+      <span class="film-header__sep" aria-hidden="true">/</span>
+      <span class="film-header__date" id="header-context">31.12.2026</span>
+    </div>
+    <button
+      type="button"
+      class="text-control"
+      id="skip-intro-btn"
+      aria-label="Skip opening sequence and go to Chapter 1"
+    >
+      Skip intro
+    </button>
+    <span class="chapter-counter" id="header-counter" hidden aria-hidden="true">
+      <span id="counter-current">01</span>
+      <span class="chapter-counter__slash">/</span>
+      <span id="counter-total">05</span>
+    </span>
+  </header>
+
+  <!-- Central accessible live region for chapter and reveal announcements -->
+  <div class="visually-hidden" id="live-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main stage containing Intro + 5 Chapters -->
+  <main class="stage" id="stage">
+    <!-- INTRO — THE ARRIVAL -->
+    <section
+      class="scene scene--intro is-active"
+      id="scene-intro"
+      data-scene="0"
+      aria-label="Opening sequence for Savi"
+    >
+      <div class="intro-layout">
+        <p class="eyebrow intro-eyebrow">A quiet New Year film</p>
+        <!-- Name is present from frame 0, fully revealed during sequence -->
+        <h1 class="intro-name" id="intro-name" data-text="SAVI">
+          <span class="intro-name__letter">S</span>
+          <span class="intro-name__letter">A</span>
+          <span class="intro-name__letter">V</span>
+          <span class="intro-name__letter">I</span>
+        </h1>
+        <p class="intro-whisper">Some people deserve something a little different.</p>
+        <div class="intro-actions">
+          <button type="button" class="cta-editorial" id="begin-btn">
+            <span class="cta-editorial__label">Begin</span>
+            <span class="cta-editorial__line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 01 — THE ARRIVAL -->
+    <section
+      class="scene scene--ch1"
+      id="scene-ch1"
+      data-scene="1"
+      hidden
+      aria-labelledby="ch1-title"
+    >
+      <div class="editorial-frame ch1-layout">
+        <p class="eyebrow ch1-reveal">Chapter 01 &mdash; The Arrival</p>
+        <h1 class="display-title ch1-reveal" id="ch1-title" tabindex="-1">For Savi</h1>
+        <div class="hairline ch1-hairline" aria-hidden="true"></div>
+        <blockquote class="lead-quote ch1-reveal">
+          Not everyone who enters your life becomes a story worth telling. But some people do.
+        </blockquote>
+        <p class="body-hinglish ch1-reveal ch1-sub">
+          Aur sach bolun to, kuch log bina kisi effort ke hi bahut special ban jaate hain.
+        </p>
+        <p class="whisper-note ch1-reveal">Just take a minute. Aage dekho.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02 — THE UNSPOKEN -->
+    <section
+      class="scene scene--ch2"
+      id="scene-ch2"
+      data-scene="2"
+      hidden
+      aria-labelledby="ch2-title"
+    >
+      <div class="editorial-frame ch2-layout">
+        <header class="ch2-head">
+          <p class="eyebrow ch2-reveal">Chapter 02 &mdash; The Unspoken</p>
+          <h1 class="display-title ch2-reveal" id="ch2-title" tabindex="-1">Little Things</h1>
+        </header>
+
+        <div class="ch2-composition">
+          <article class="ch2-passage ch2-passage--one ch2-reveal">
+            <span class="passage-num" aria-hidden="true">i.</span>
+            <p class="passage-text">
+              Tumhari baatein, woh random jokes, aur har baat par thoda sa tease kar dena &mdash; pata nahi kab woh sab din ka sabse easy part ban gaya.
+            </p>
+          </article>
+
+          <article class="ch2-passage ch2-passage--two ch2-reveal">
+            <span class="passage-num" aria-hidden="true">ii.</span>
+            <p class="passage-accent">A quiet kind of warmth.</p>
+            <p class="passage-text">
+              Jahan zyada sochna nahi padta. Bas baat karo, thoda has lo, aur cheezein apne aap better lagne lagti hain.
+            </p>
+          </article>
+
+          <article class="ch2-passage ch2-passage--three ch2-reveal">
+            <span class="passage-num" aria-hidden="true">iii.</span>
+            <p class="passage-text">
+              Simple si conversations, par tumhare saath woh ordinary nahi lagti. Shayad tumhari smile, ya woh caring side jo tum casually dikhati ho &mdash; par tumhari vibe genuinely alag hai, Savi.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03 — A NEW BEGINNING -->
+    <section
+      class="scene scene--ch3"
+      id="scene-ch3"
+      data-scene="3"
+      hidden
+      aria-labelledby="ch3-title"
+    >
+      <div class="editorial-frame ch3-layout">
+        <!-- Countdown stage -->
+        <div class="countdown-stage" id="countdown-stage" aria-hidden="false">
+          <p class="eyebrow ch3-count-label" id="countdown-eyebrow">Chapter 03 &mdash; A New Beginning</p>
+          <div class="countdown-digit-wrap">
+            <span class="countdown-digit" id="countdown-digit" data-value="3">3</span>
+          </div>
+          <p class="countdown-caption" id="countdown-caption">Quiet the noise.</p>
+        </div>
+
+        <!-- Zero revelation -->
+        <div class="ch3-reveal-stage" id="ch3-reveal-stage" hidden>
+          <p class="eyebrow ch3-final-anim">2027 &mdash; A New Beginning</p>
+          <h1 class="display-title ch3-final-title ch3-final-anim" id="ch3-title" tabindex="-1">
+            Happy New Year, <em>Savi.</em>
+          </h1>
+          <div class="hairline ch3-hairline" aria-hidden="true"></div>
+          <p class="body-hinglish ch3-wish ch3-final-anim">
+            Is naye saal mein bas itna chahunga ki tum hamesha aise hi khush raho, apne terms pe jeeto, aur woh saari cheezein milein jo tum deserve karti ho. Thank you, meri life mein itni acchi energy laane ke liye.
+          </p>
+          <button
+            type="button"
+            class="text-control ch3-replay-btn ch3-final-anim"
+            id="replay-countdown-btn"
+          >
+            Replay countdown
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04 — WHAT I NEVER SAID -->
+    <section
+      class="scene scene--ch4"
+      id="scene-ch4"
+      data-scene="4"
+      hidden
+      aria-labelledby="ch4-sr-title"
+    >
+      <h1 class="sr-only" id="ch4-sr-title" tabindex="-1">Chapter 04: What I Never Said</h1>
+      <div class="editorial-frame ch4-layout">
+        <p class="eyebrow ch4-eyebrow">Chapter 04 &mdash; What I Never Said</p>
+
+        <!-- Cinematic timed typography stage -->
+        <div class="ch4-sequence" id="ch4-sequence">
+          <p class="ch4-line" data-step="0">
+            Some people become a part of your everyday life so quietly&hellip;
+          </p>
+          <p class="ch4-line" data-step="1">
+            &hellip;ki pata hi nahi chalta kab unki presence itni zaroori ho jaati hai.
+          </p>
+          <p class="ch4-line" data-step="2">
+            Normal se din bhi alag lagne lagte hain, bas ek baat ya ek hasi se.
+          </p>
+          <p class="ch4-line" data-step="3">
+            Har cheez ko explain karna hamesha aasaan nahi hota.
+          </p>
+          <p class="ch4-line" data-step="4">
+            Par kuch log bina kisi reason ke hi dil ke bahut kareeb hote hain.
+          </p>
+        </div>
+
+        <!-- Subtle progress pips + manual advance for reader control -->
+        <div class="ch4-cadence-bar" id="ch4-cadence-bar">
+          <div class="ch4-pips" aria-hidden="true">
+            <span class="ch4-pip is-active"></span>
+            <span class="ch4-pip"></span>
+            <span class="ch4-pip"></span>
+            <span class="ch4-pip"></span>
+            <span class="ch4-pip"></span>
+          </div>
+          <button
+            type="button"
+            class="text-control ch4-next-line-btn"
+            id="ch4-next-line-btn"
+          >
+            Next thought
+          </button>
+        </div>
+
+        <!-- Unexpected Interactive Liquid Chrome Core Trigger -->
+        <div class="ch4-core-wrap" id="ch4-core-wrap" hidden>
+          <button
+            type="button"
+            class="chrome-core-trigger"
+            id="chrome-core-trigger"
+            aria-label="Reveal hidden message"
+            aria-expanded="false"
+            aria-controls="ch4-hidden-message"
+          >
+            <span class="chrome-core-trigger__ring chrome-core-trigger__ring--outer" aria-hidden="true"></span>
+            <span class="chrome-core-trigger__ring chrome-core-trigger__ring--inner" aria-hidden="true"></span>
+            <span class="chrome-core-trigger__dot" aria-hidden="true"></span>
+            <span class="chrome-core-trigger__label">Ek chhota sa thought baaki hai &mdash; tap karo</span>
+          </button>
+        </div>
+
+        <!-- Hidden Message revealed after metallic transformation -->
+        <div class="ch4-hidden-message" id="ch4-hidden-message" hidden>
+          <p class="ch4-hidden-eyebrow">Unspoken</p>
+          <p class="ch4-hidden-lead">Honestly, Savi&hellip;</p>
+          <p class="ch4-hidden-body">
+            Tum mere liye sirf ek achhi dost se thoda zyada meaning rakhti ho.
+          </p>
+          <p class="ch4-hidden-note">
+            Is baat ko force karne ka koi irada nahi hai. Bas chahta tha ki tumhe pata ho &mdash; tum mere liye sach mein alag ho.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05 — MAYBE, SOMEDAY -->
+    <section
+      class="scene scene--ch5"
+      id="scene-ch5"
+      data-scene="5"
+      hidden
+      aria-labelledby="ch5-sr-title"
+    >
+      <h1 class="sr-only" id="ch5-sr-title" tabindex="-1">Chapter 05: Maybe, Someday</h1>
+      <div class="editorial-frame ch5-layout">
+        <p class="eyebrow ch5-eyebrow">Chapter 05 &mdash; Maybe, Someday</p>
+        <p class="ch5-final-line" id="ch5-final-line">
+          Shayad ek din&hellip; jo abhi kaha nahi, woh khud samajh aa jayega.
+        </p>
+        <p class="ch5-signoff" id="ch5-signoff">&mdash; Happy New Year, Savi.</p>
+      </div>
+      <div class="ch5-darkness" id="ch5-darkness" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- Minimal Cinematic Navigation Bar -->
+  <nav class="film-nav" id="film-nav" aria-label="Chapter navigation" hidden>
+    <button
+      type="button"
+      class="nav-btn nav-btn--back"
+      id="nav-back-btn"
+      aria-label="Previous chapter"
+    >
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
+        <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Back</span>
+    </button>
+
+    <div class="nav-progress" aria-hidden="true">
+      <div class="nav-progress__track">
+        <div class="nav-progress__fill" id="nav-progress-fill"></div>
+      </div>
+      <span class="nav-progress__meta">
+        <span id="nav-chapter-num">01</span>
+        <span class="nav-progress__divider">/</span>
+        <span>05</span>
+      </span>
+    </div>
+
+    <button
+      type="button"
+      class="nav-btn nav-btn--next"
+      id="nav-next-btn"
+      aria-label="Next chapter"
+    >
+      <span id="nav-next-label">Continue</span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+</body>
+</html>
