@@ -1,0 +1,538 @@
+/* Chapter-Specific Editorial Compositions */
+
+/* ---------------- INTRO — THE ARRIVAL ---------------- */
+.intro-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(1rem, 2.5dvh, 1.85rem);
+  min-block-size: calc(100dvh - 8rem);
+  padding-inline: 0.5rem;
+}
+
+.intro-eyebrow {
+  opacity: 0;
+  color: var(--text-secondary);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+.intro-name {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.18em, 0.35em, 0.42em);
+  font-family: var(--font-display);
+  font-size: var(--text-hero-name);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  /* Name is present right from frame 0, subtly silhouetted behind chrome */
+  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.72);
+  user-select: none;
+}
+
+.intro-name__letter {
+  display: inline-block;
+  /* Subtle metallic warm ivory sheen */
+  background: linear-gradient(
+    180deg,
+    #f9f5ee 0%,
+    #ebe4d8 46%,
+    #c6ad82 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.14;
+}
+
+@media (forced-colors: active) {
+  .intro-name__letter {
+    background: none;
+    color: CanvasText;
+    opacity: 1;
+  }
+}
+
+.intro-whisper {
+  max-width: 34ch;
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.82);
+  opacity: 0;
+}
+
+.intro-actions {
+  margin-top: clamp(0.5rem, 2dvh, 1.5rem);
+  opacity: 0;
+}
+
+/* ---------------- CHAPTER 01 — FOR SAVI ---------------- */
+.ch1-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline-start: clamp(0rem, 2vw, 1.5rem);
+  gap: clamp(0.95rem, 2.2dvh, 1.6rem);
+}
+
+.ch1-hairline {
+  width: 72px;
+  margin-block: 0.25rem;
+}
+
+.ch1-layout .lead-quote {
+  max-width: 22ch;
+  margin-top: 0.2rem;
+}
+
+.ch1-sub {
+  max-width: 42ch;
+  margin-top: 0.25rem;
+}
+
+.ch1-layout .whisper-note {
+  margin-top: clamp(0.55rem, 1.8dvh, 1.3rem);
+  color: var(--accent-champagne);
+  opacity: 0.92;
+}
+
+/* ---------------- CHAPTER 02 — LITTLE THINGS ---------------- */
+.ch2-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.8dvh, 2.45rem);
+  max-width: 980px;
+}
+
+.ch2-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ch2-composition {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.6dvh, 2rem);
+}
+
+.ch2-passage {
+  position: relative;
+  max-width: 44ch;
+  padding-inline-start: 1.35rem;
+  border-inline-start: 1px solid rgba(203, 178, 135, 0.34);
+}
+
+.ch2-passage--two {
+  justify-self: end;
+  text-align: left;
+  border-inline-start-color: rgba(191, 164, 176, 0.42);
+}
+
+.ch2-passage--three {
+  max-width: 48ch;
+  justify-self: start;
+  margin-inline-start: clamp(0rem, 9vw, 6.5rem);
+}
+
+/* ---------------- CHAPTER 03 — HAPPY NEW YEAR ---------------- */
+.ch3-layout {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-block-size: calc(100dvh - 12rem);
+}
+
+.countdown-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.2dvh, 1.5rem);
+  width: 100%;
+}
+
+.countdown-digit-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(7.5rem, 24dvh, 15.5rem);
+}
+
+.countdown-digit {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--text-countdown);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  user-select: none;
+  /* Liquid chrome metallic surface fill */
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #cfd3da 20%,
+    #6d7480 42%,
+    #f2eee6 58%,
+    #9ca3af 76%,
+    #b69a70 100%
+  );
+  background-size: 200% 200%;
+  background-position: 30% 25%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 18px 46px rgba(0, 0, 0, 0.72));
+}
+
+.countdown-digit[data-value="2"] {
+  background-image: linear-gradient(
+    140deg,
+    #f7f3f5 0%,
+    #d2c4cc 24%,
+    #75616b 46%,
+    #ece8e4 64%,
+    #988791 84%,
+    #f0eadf 100%
+  );
+}
+
+.countdown-digit[data-value="1"] {
+  background-image: linear-gradient(
+    138deg,
+    #fffdf7 0%,
+    #e5d3b2 22%,
+    #8a704c 46%,
+    #f6efe2 64%,
+    #b69a70 84%,
+    #efe9dc 100%
+  );
+}
+
+.countdown-digit[data-value="0"] {
+  background-image: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f3e6cb 32%,
+    #c6ad82 54%,
+    #ffffff 74%,
+    #d4d8e0 100%
+  );
+}
+
+@media (forced-colors: active) {
+  .countdown-digit {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+}
+
+.countdown-caption {
+  min-height: 1.8em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.65rem);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+.ch3-reveal-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  gap: clamp(1rem, 2.5dvh, 1.6rem);
+}
+
+.ch3-final-title {
+  font-size: clamp(2.6rem, 1.75rem + 4vw, 5.4rem);
+  line-height: 1.05;
+}
+
+.ch3-final-title em {
+  color: var(--accent-champagne);
+}
+
+.ch3-hairline {
+  width: 68px;
+  margin-inline: auto;
+  transform-origin: center;
+}
+
+.ch3-wish {
+  max-width: 48ch;
+  color: var(--text-primary);
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.72);
+}
+
+.ch3-replay-btn {
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.78);
+}
+
+/* ---------------- CHAPTER 04 — WHAT I NEVER SAID ---------------- */
+.ch4-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(1.25rem, 3.2dvh, 2.25rem);
+  max-width: 760px;
+}
+
+body.scene-ch4.is-revealed .ch4-eyebrow {
+  display: none;
+}
+
+.ch4-sequence {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-block-size: clamp(7.5rem, 18dvh, 11.5rem);
+}
+
+.ch4-line {
+  grid-area: 1 / 1;
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.15rem + 1.85vw, 2.85rem);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.55);
+}
+
+.ch4-line.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ch4-cadence-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ch4-pips {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ch4-pip {
+  width: 18px;
+  height: 1px;
+  background-color: rgba(240, 234, 223, 0.24);
+  transition: background-color 0.5s var(--ease-silk), transform 0.5s var(--ease-silk);
+}
+
+.ch4-pip.is-active {
+  background-color: var(--accent-champagne);
+  transform: scaleX(1.35);
+}
+
+.ch4-pip.is-done {
+  background-color: rgba(240, 234, 223, 0.58);
+}
+
+/* Interactive Liquid Chrome Core Trigger */
+.ch4-core-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.chrome-core-trigger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.05rem;
+  width: clamp(198px, 48vw, 224px);
+  aspect-ratio: 1 / 1;
+  padding: 1.5rem;
+  border-radius: 50%;
+  color: var(--text-primary);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.78);
+  transition: transform 0.55s var(--ease-silk);
+}
+
+.chrome-core-trigger__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(203, 178, 135, 0.42);
+  pointer-events: none;
+  transition: transform 0.7s var(--ease-silk), border-color 0.5s var(--ease-silk), opacity 0.5s var(--ease-silk);
+}
+
+.chrome-core-trigger__ring--outer {
+  inset: -12px;
+  border-color: rgba(217, 220, 226, 0.22);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: corePulse 3.6s ease-in-out infinite;
+  }
+}
+
+.chrome-core-trigger__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #d4d8df 42%, #8e7756 100%);
+  box-shadow: 0 0 24px rgba(203, 178, 135, 0.36);
+}
+
+.chrome-core-trigger__label {
+  max-width: 22ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.chrome-core-trigger:hover,
+.chrome-core-trigger:focus-visible {
+  transform: scale(1.04);
+}
+
+.chrome-core-trigger:hover .chrome-core-trigger__ring--inner,
+.chrome-core-trigger:focus-visible .chrome-core-trigger__ring--inner {
+  border-color: var(--accent-champagne);
+  transform: scale(1.06);
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+/* Hidden Emotional Message */
+.ch4-hidden-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.8rem, 2dvh, 1.3rem);
+  max-width: 560px;
+  padding-top: 0.5rem;
+}
+
+.ch4-hidden-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+}
+
+.ch4-hidden-lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.85rem, 1.4rem + 2vw, 3.1rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.ch4-hidden-body {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem);
+  font-weight: 300;
+  line-height: 1.34;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.ch4-hidden-note {
+  max-width: 44ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ---------------- CHAPTER 05 — MAYBE, SOMEDAY ---------------- */
+.scene--ch5 {
+  position: relative;
+  text-align: center;
+}
+
+.ch5-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.2rem, 3dvh, 2rem);
+  max-width: 720px;
+}
+
+.ch5-eyebrow {
+  color: var(--text-muted);
+}
+
+.ch5-final-line {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.25rem + 2.6vw, 3.7rem);
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  text-shadow: 0 10px 44px rgba(0, 0, 0, 0.7);
+}
+
+.ch5-signoff {
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+  opacity: 0;
+}
+
+/* Gradual fade-to-dark veil for the quiet ending */
+.ch5-darkness {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: #030406;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,104 @@
+/* Editorial Typography System
+ * Display: Cormorant Garamond
+ * Body/UI: Manrope
+ * Responsive clamp() keeps max <= 2.5x min so 200% zoom always scales cleanly (WCAG 1.4.4)
+ */
+
+:root {
+  --font-display: 'Cormorant Garamond', 'Baskerville', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Manrope', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fluid Editorial Scale */
+  --text-eyebrow: clamp(0.6875rem, 0.64rem + 0.22vw, 0.8125rem);
+  --text-meta: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+  --text-body: clamp(0.96875rem, 0.9rem + 0.3vw, 1.125rem);
+  --text-passage: clamp(1.0625rem, 0.95rem + 0.55vw, 1.375rem);
+  --text-lead: clamp(1.45rem, 1.1rem + 1.5vw, 2.35rem);
+  --text-display: clamp(2.45rem, 1.7rem + 3.4vw, 5.15rem);
+  --text-hero-name: clamp(3.35rem, 2rem + 6.8vw, 7.8rem);
+  --text-countdown: clamp(6.5rem, 4.2rem + 14vw, 15.5rem);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.display-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--text-silver);
+}
+
+.lead-quote {
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.body-hinglish {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.whisper-note {
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.passage-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--accent-champagne);
+  margin-block-end: 0.55rem;
+}
+
+.passage-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.85rem);
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-block-end: 0.55rem;
+}
+
+.passage-text {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}

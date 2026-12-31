@@ -1,0 +1,153 @@
+/* Responsive Adaptation — Mobile-First Intentional Compositions */
+
+/* Tablet & Desktop asymmetric choreography */
+@media (min-width: 760px) {
+  .ch2-composition {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(1.15rem, 2.4dvh, 2.25rem);
+  }
+
+  .ch2-passage--one {
+    grid-column: 1 / span 6;
+    max-width: none;
+  }
+
+  .ch2-passage--two {
+    grid-column: 7 / span 6;
+    justify-self: stretch;
+    max-width: none;
+    margin-top: -0.75rem;
+  }
+
+  .ch2-passage--three {
+    grid-column: 2 / span 7;
+    max-width: none;
+    margin-inline-start: 0;
+  }
+}
+
+/* Small & narrow phones (<= 480px) */
+@media (max-width: 480px) {
+  .film-header__date,
+  .film-header__sep {
+    display: none;
+  }
+
+  .ch1-layout {
+    padding-inline-start: 0;
+  }
+
+  .ch2-passage--two {
+    justify-self: start;
+    margin-inline-start: 1.1rem;
+  }
+
+  .ch2-passage--three {
+    margin-inline-start: 0;
+  }
+
+  .chrome-core-trigger {
+    min-inline-size: 152px;
+    min-block-size: 152px;
+    padding: 1.25rem;
+  }
+
+  .nav-btn {
+    padding-inline: 0.65rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+  }
+
+  .nav-btn--back span {
+    display: none;
+  }
+
+  .nav-btn--next {
+    padding-inline: 0.95rem;
+  }
+}
+
+/* Ultra-narrow screens (320px–360px) */
+@media (max-width: 359px) {
+  .intro-name {
+    gap: 0.14em;
+    letter-spacing: 0.04em;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.2em;
+  }
+}
+
+/* Landscape mobile / short viewports */
+@media (max-height: 540px) {
+  .scene {
+    padding-top: calc(var(--header-h) + 0.25rem);
+    padding-bottom: calc(var(--nav-h) + 0.5rem);
+  }
+
+  .ch2-layout {
+    gap: 1.2rem;
+  }
+
+  .ch2-composition {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .ch2-passage--two,
+  .ch2-passage--three {
+    justify-self: start;
+    margin-inline-start: 0;
+  }
+
+  .countdown-digit-wrap {
+    min-block-size: 5.5rem;
+  }
+
+  .chrome-core-trigger {
+    min-inline-size: 120px;
+    min-block-size: 120px;
+    gap: 0.6rem;
+    padding: 0.85rem;
+  }
+}
+
+/* Standard laptop viewports (e.g. 1280x712 / 1366x768): prevent unwanted scroll in Ch 2 */
+@media (min-width: 760px) and (max-height: 800px) {
+  .scene--ch2 {
+    padding-top: calc(var(--header-h) + 0.5rem);
+    padding-bottom: calc(var(--nav-h) + 1rem);
+  }
+
+  .ch2-layout {
+    gap: 1.35rem;
+  }
+
+  .ch2-composition {
+    row-gap: 1.15rem;
+  }
+
+  .ch2-passage .passage-text {
+    font-size: clamp(0.9375rem, 0.88rem + 0.18vw, 1.02rem);
+    line-height: 1.62;
+  }
+}
+
+/* Respect reduced motion cleanly without breaking final states */
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere__base,
+  .atmosphere__glow,
+  .atmosphere__vignette,
+  .nav-progress__fill,
+  .film-header,
+  .film-nav,
+  .cta-editorial,
+  .cta-editorial__line,
+  .nav-btn,
+  .text-control::after,
+  .chrome-core-trigger,
+  .chrome-core-trigger__ring {
+    transition-duration: 0.25s;
+  }
+}
